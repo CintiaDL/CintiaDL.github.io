@@ -50,98 +50,20 @@ body {
   font-weight: 400;
   font-style: normal;
 }
-.banner-container {
-    width: 100%;
-  margin: 0;
-  padding: 0;
-}
-.banner {
-    width: 100%;
-    margin: 0 auto;
-    opacity: 0.8;
-}
-
-.gusano-stack {
-  position: relative;
+.banner-simple {
   width: 100%;
-  max-width: none;
-  margin: 0;
   overflow: hidden;
-  isolation: isolate;
 }
-
-.gusano-back {
+.banner-simple img {
   width: 100%;
+  height: auto;
   display: block;
-  opacity: 0.6;
-  transform: translateY(-4%);
+  opacity: 0.7;
 }
-
-.gusano-fronts {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.6;
-}
-
-.gusano-front {
-  position: absolute;
-  max-width: 40%;
-  width: 34%;
-  transition: transform 0.28s ease, filter 0.3s ease;
-  transform-origin: center center;
-  transform: translateX(var(--shift-x, 0)) rotate(var(--rot, 0deg));
-  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.45));
-  z-index: 2;
-  pointer-events: auto;
-}
-
-.gusano-front:hover {
-  transform: translateX(var(--shift-x, 0)) translateY(-4px) rotate(var(--rot, 0deg)) scale(1.03);
-  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.6));
-  z-index: 3;
-}
-
-.gusano-front-2 {
-  z-index: 5;
-}
-
-.gusano-front-2:hover {
-  z-index: 7;
-  transform: translateX(var(--shift-x, 0)) translateY(-4px) rotate(var(--rot, 0deg)) scale(1.03);
-}
-
-.gusano-front-1 {
-  --rot: -10deg;
-  transform-origin: right center;
-    left: 8%;
-  top: 11%;
-  width: 34%;
-}
-
-.gusano-front-1:hover {
-  transform: translateX(-4%) translateY(-4px) rotate(var(--rot, 0deg)) scale(1.03);
-}
-
-.gusano-front-2 {
-  --rot: 4deg;
-  --shift-x: -50%;
-  transform-origin: center center;
-  left: 55%;
-  top: 20%;
-  width: 7.50%;
-}
-
-.gusano-front-3 {
-  --rot: 0deg;
-  transform-origin: left center;
-  right: 10%;
-  top: 11%;
-  width: 22%;
-}
-
-.gusano-front-3:hover {
-  transform: translateX(4%) translateY(-4px) rotate(var(--rot, 0deg)) scale(1.03);
+@media (max-width: 768px) {
+  .banner-simple img {
+    height: 180px;
+  }
 }
 .title-carrusel {
   
@@ -403,9 +325,9 @@ body.in-proyectos .proyectos-nav {
   min-height: 100vh;
   background: #00000083;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  padding: 40px 20px;
+  padding: 80px 20px 40px;
   scroll-margin-top: 20px;
 }
 
@@ -663,6 +585,35 @@ body.in-proyectos .programas {
   transition:transform 0.25s;
 }
 
+.programa {
+  position: relative;
+}
+
+.programa::after {
+  content: attr(data-name);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.78);
+  color: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 99;
+}
+
+.programa:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(4px);
+}
+
 .programas img:hover{
   transform:scale(1.15);
 }
@@ -716,4 +667,9 @@ body.in-proyectos .programas {
 
 .contacto-texto a:hover {
   color: var(--text-light);
+}
+
+.titulo-proyecto{
+  text-align:center;
+  margin-bottom:20px;
 }
