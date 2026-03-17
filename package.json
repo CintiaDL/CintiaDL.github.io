@@ -1,0 +1,14 @@
+{
+  "name": "gusano-de-arte",
+  "version": "1.0.0",
+  "description": "Proyecto web de Gusano de Seda",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "optimize:images": "node ./scripts/optimize-images.js"
+  },
+  "dependencies": {
+    "globby": "^13.2.2",
+    "sharp": "^0.32.4"
+  }
+}

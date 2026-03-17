@@ -1,0 +1,7 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Imagenes originales (archivadas tras convertir a WebP)
+assets/img/archive-originals/
